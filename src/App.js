@@ -20,7 +20,7 @@ function ContadorCurtidas() {
         <div>
             <h2>Contador de Curtidas</h2>
             <p>Número de curtidas: {curtidas}</p>
-            <button onClick={incrementarCurtidas}>👍 Curtir</button>
+            <button onClick={incrementarCurtidas}>Curtir</button>
         </div>
     );
 }
