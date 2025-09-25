@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from 'react';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+function ContadorCurtidas() {
+    const [curtidas, setCurtidas] = useState(0);
+    
+    // useEffect com dependência no estado 'curtidas':
+    // Verifica se as curtidas atingiram ou ultrapassaram 5
+    useEffect(() => {
+        if (curtidas >= 5) {
+            console.log('Curtidas em alta!');
+            alert('Curtidas em alta!');
+        }
+    }, [curtidas]);
+    
+    const incrementarCurtidas = () => {
+        setCurtidas(curtidas + 1);
+    };
+    
+    return (
+        <div>
+            <h2>Contador de Curtidas</h2>
+            <p>Número de curtidas: {curtidas}</p>
+            <button onClick={incrementarCurtidas}>👍 Curtir</button>
+        </div>
+    );
 }
 
-export default App;
+export default ContadorCurtidas;
